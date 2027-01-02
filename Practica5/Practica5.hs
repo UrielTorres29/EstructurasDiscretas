@@ -1,5 +1,6 @@
+module Practica5 where
 import Data.Char (toUpper)
-import Auxiliar (esPar, suma, multiplicacion, division)
+import Auxiliar (esPar, suma, multiplicacion, division, longitud)
 
 {-
     Función: hollerBack
@@ -12,15 +13,15 @@ hollerBack [] = []
 hollerBack (x:xs) = toUpper x : hollerBack xs
 
 {-
-    Función: decimalBinario
+    Función: decimal_binario
     Descripción: Recibe un entero en decimal y regresa una lista de enteros en notación binaria
     Uso: decimalBinario 26 = [1,1,0,1,0]
 -}
 
-decimalBinario :: Int -> [Int]
-decimalBinario 0 = [0]
-decimalBinario 1 = [1]
-decimalBinario x = decimalBinario (div x 2) ++ [mod x 2]
+decimal_binario :: Int -> [Int]
+decimal_binario 0 = [0]
+decimal_binario 1 = [1]
+decimal_binario x = decimal_binario (div x 2) ++ [mod x 2]
 
 {-
     Función: replica
@@ -54,10 +55,11 @@ recuperaElemento (x:xs) n = recuperaElemento xs (n-1)
 -}
 
 rota :: [a] -> Int -> [a]
-rota (x:xs) n
-    | n <= 0 = x:xs       -- Si el número es negativo, se toma como cero rotaciones
 rota [] _ = []
-rota (x:xs) n = rota (xs ++ [x]) (n-1)
+rota (x:xs) n
+    | n < 0 = rota (x:xs) (longitud (x:xs) + n)    -- Si n es negativo, transforma la rotación en su equivalente positivo.  
+    | n == 0 = x:xs
+    | otherwise = rota (xs ++ [x]) (n-1)
 
 {-
     Función: extranio -- conjetura de Collatz
@@ -76,7 +78,7 @@ extranio n
 
 {-
     Función: extranio2 
-    Descripción: Devuelve una lista con la secuencia de Collatz hasta llegar a 1.
+    Descripción: Devuelve una lista con la secuencia de Collatz hasta llegar a 1 utilizando funciones propias.
     Uso: extranio2 5 = [5,16,8,4,2,1]
 -}
 

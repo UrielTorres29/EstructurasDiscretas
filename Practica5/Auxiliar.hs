@@ -14,6 +14,24 @@ esPar n
     | otherwise = esPar (n-2)
 
 {-
+    Función: sucesor 
+    Descripción: Devuelve el número siguiente
+    Uso: sucesor 6 = 7
+-}
+
+sucesor :: Int -> Int
+sucesor x = x - (-1)
+
+{-
+    Función: predecesor 
+    Descripción: Devuelve el número anterior
+    Uso: predecesor 6 = 5
+-}
+
+predecesor :: Int -> Int
+predecesor x = x - 1
+
+{-
     Función: suma 
     Descripción: Suma dos enteros positivos
     Uso: suma 5 8 = 13
@@ -21,7 +39,7 @@ esPar n
 
 suma :: Int -> Int -> Int
 suma 0 y = y
-suma x y = suma (pred x) (succ y)
+suma x y = suma (predecesor x) (sucesor y)
 
 {-
     Función: multiplicacion
@@ -31,7 +49,7 @@ suma x y = suma (pred x) (succ y)
 
 multiplicacion :: Int -> Int -> Int
 multiplicacion 0 y = 0
-multiplicacion x y = suma y (multiplicacion (pred x) y)
+multiplicacion x y = suma y (multiplicacion (predecesor x) y)
 
 {-
     Función: division
@@ -43,4 +61,14 @@ division :: Int -> Int -> Int
 division x y 
     | y == 0 = error "No existe la división entre 0"
     | x < y = 0
-    | otherwise = succ (division (x-y) y)
+    | otherwise = sucesor (division (x-y) y)
+
+{-
+    Función: longitud
+    Descripción: Devuelve la longitud de una lista
+    Uso: longitud [1,5,5,2,2,6,5] = 7
+-}
+
+longitud :: [a] -> Int
+longitud [] = 0
+longitud (x:xs) = 1 + longitud xs
