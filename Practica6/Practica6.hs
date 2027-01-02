@@ -1,6 +1,5 @@
+module Practica6 where
 import Auxiliar
-
-data Arbol a = Vacio | AB a (Arbol a) (Arbol a) deriving (Eq, Ord, Show)
 
 -- Tipo de dato Recorrido
 data Recorrido = InOrden | PreOrden | PostOrden deriving (Eq, Show)
@@ -40,8 +39,7 @@ minimo (AB r t1 t2) = menor r (menor (minimo t1) (minimo t2))
 
 {-
     Función: recorrido 
-    Descripción: Devuelve una lista con los elementos de un árbol de acuerdo 
-    con alguno de los tres recorridos: InOrden / PreOrden / PostOrden
+    Descripción: Devuelve una lista con los elementos de un árbol de acuerdo con alguno de los tres recorridos: InOrden / PreOrden / PostOrden
     Uso: recorrido AB 3 (AB 7 (AB 12 Vacio Vacio) Vacio) (AB 6 (AB 11 Vacio Vacio) (AB 10 Vacio Vacio)) InOrden = [12,7,3,11,6,10]
     Uso2: recorrido AB 3 (AB 7 (AB 12 Vacio Vacio) Vacio) (AB 6 (AB 11 Vacio Vacio) (AB 10 Vacio Vacio)) PreOrden = [3,7,12,6,11,10]
     Uso3: recorrido AB 3 (AB 7 (AB 12 Vacio Vacio) Vacio) (AB 6 (AB 11 Vacio Vacio) (AB 10 Vacio Vacio)) PostOrden = [12,7,11,10,6,3]
@@ -52,3 +50,27 @@ recorrido Vacio _ = []
 recorrido (AB r t1 t2) InOrden = recorrido t1 InOrden ++ [r] ++ recorrido t2 InOrden
 recorrido (AB r t1 t2) PreOrden = [r] ++ recorrido t1 PreOrden ++ recorrido t2 PreOrden
 recorrido (AB r t1 t2) PostOrden = recorrido t1 PostOrden ++ recorrido t2 PostOrden ++ [r]
+
+{-
+    Función: esBalanceado
+    Descripción: Verifica si un árbol está balanceado
+    Uso: esBalanceado (AB 4 Vacio (AB 3 Vacio (AB 5 Vacio Vacio))) = False
+    Uso2: esBalanceado (AB 5 (AB 6 (AB 4 Vacio Vacio) (AB 8 Vacio Vacio)) (AB 2 (AB 1 Vacio Vacio) (AB 3 Vacio Vacio))) = True
+-}
+
+esBalanceado :: Arbol a -> Bool
+esBalanceado Vacio = True
+esBalanceado (AB r t1 t2)
+    | diferencia > 1 = False
+    | otherwise = esBalanceado t1 && esBalanceado t2
+    where diferencia = valorAbsoluto (alturaAb t1 - alturaAb t2)
+
+{-
+    Función: listaArbol
+    Descripción: Recibe una lista de elementos y regresa un árbol binario de búsqueda
+    Uso: listaArbol [10,5,8,9,11] = AB 10 (AB 5 Vacio (AB 8 Vacio (AB 9 Vacio Vacio))) (AB 11 Vacio Vacio)
+-}
+
+listaArbol :: Ord a => [a] -> Arbol a
+listaArbol [] = Vacio
+listaArbol (x:xs) = construir (x:xs) Vacio
